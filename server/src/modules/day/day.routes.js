@@ -1,0 +1,17 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { wrap } from "../../utils/wrap.js";
+import { planSchema } from "../dailyPlan/dailyPlan.validation.js";
+import { reviewSchema } from "../review/review.validation.js";
+import { toggleSchema } from "../checkin/checkin.validation.js";
+import * as s from "./day.service.js";
+const r = express.Router();
+r.use(protect);
+r.get("/week", wrap((req) => s.week(req.user)));
+r.get("/:dateKey", wrap((req) => s.day(req.user, req.params.dateKey)));
+r.put("/:dateKey/plan", validate(planSchema), wrap((req) => s.savePlan(req.user, req.params.dateKey, req.body)));
+r.put("/:dateKey/priority/:index/toggle", wrap((req) => s.togglePriority(req.user, req.params.dateKey, Number(req.params.index))));
+r.post("/:dateKey/checkin", validate(toggleSchema), wrap((req) => s.toggleCheckin(req.user, req.params.dateKey, req.body.habitId)));
+r.put("/:dateKey/review", validate(reviewSchema), wrap((req) => s.saveReview(req.user, req.params.dateKey, req.body)));
+export default r;

@@ -1,0 +1,12 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { wrap } from "../../utils/wrap.js";
+import { momentSchema } from "./courageMoment.validation.js";
+import * as s from "./courageMoment.service.js";
+const r = express.Router();
+r.use(protect);
+r.post("/add", validate(momentSchema), wrap((req) => s.add(req.user, req.body), 201));
+r.get("/recent", wrap((req) => s.recent(req.user)));
+r.delete("/:id", wrap((req) => s.remove(req.user, req.params.id)));
+export default r;

@@ -1,0 +1,11 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { planSchema } from "./dailyPlan.validation.js";
+import { today, save, toggle } from "./dailyPlan.controller.js";
+const r = express.Router();
+r.use(protect);
+r.get("/today", today);
+r.put("/today", validate(planSchema), save);
+r.put("/priority/:index/toggle", toggle);
+export default r;

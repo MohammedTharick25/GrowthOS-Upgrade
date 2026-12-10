@@ -1,0 +1,1 @@
+export const qk = { me: ["me"], habits: ["habits"], checkins: ["checkins", "today"], plan: ["plan", "today"], review: ["review", "today"], summary: ["summary"], analytics: ["analytics"], journey: ["journey"], finance: ["finance"], week: ["week"], day: (d) => ["day", d], evidence: ["evidence"], weekly: ["weekly"], focus: ["focus"] };

@@ -1,0 +1,12 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { wrap } from "../../utils/wrap.js";
+import { financeSchema } from "./finance.validation.js";
+import * as s from "./finance.service.js";
+const r = express.Router();
+r.use(protect);
+r.post("/add", validate(financeSchema), wrap((req) => s.add(req.user, req.body), 201));
+r.get("/summary", wrap((req) => s.summary(req.user)));
+r.delete("/:id", wrap((req) => s.remove(req.user, req.params.id)));
+export default r;

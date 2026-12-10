@@ -1,0 +1,10 @@
+import express from "express";
+import { signup, login, refresh, logout } from "./auth.controller.js";
+import { validate } from "../../utils/validate.js";
+import { signupSchema, loginSchema } from "./auth.validation.js";
+const r = express.Router();
+r.post("/signup", validate(signupSchema), signup);
+r.post("/login", validate(loginSchema), login);
+r.post("/refresh", refresh);
+r.post("/logout", logout);
+export default r;

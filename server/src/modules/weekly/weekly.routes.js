@@ -1,0 +1,12 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { wrap } from "../../utils/wrap.js";
+import { focusSchema } from "./weekly.validation.js";
+import * as s from "./weekly.service.js";
+const r = express.Router();
+r.use(protect);
+r.get("/summary", wrap((req) => s.summary(req.user, typeof req.query.week === "string" ? req.query.week : undefined)));
+r.get("/focus", wrap((req) => s.currentFocus(req.user)));
+r.put("/focus", validate(focusSchema), wrap((req) => s.saveFocus(req.user, req.body)));
+export default r;

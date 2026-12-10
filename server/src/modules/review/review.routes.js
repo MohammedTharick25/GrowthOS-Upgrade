@@ -1,0 +1,10 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { reviewSchema } from "./review.validation.js";
+import { today, saveDaily } from "./review.controller.js";
+const r = express.Router();
+r.use(protect);
+r.get("/today", today);
+r.post("/daily", validate(reviewSchema), saveDaily);
+export default r;

@@ -1,0 +1,10 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { toggleSchema } from "./checkin.validation.js";
+import { today, toggle } from "./checkin.controller.js";
+const r = express.Router();
+r.use(protect);
+r.get("/today", today);
+r.post("/toggle", validate(toggleSchema), toggle);
+export default r;

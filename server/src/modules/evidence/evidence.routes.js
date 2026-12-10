@@ -1,0 +1,10 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { wrap } from "../../utils/wrap.js";
+import * as s from "./evidence.service.js";
+const r = express.Router();
+r.use(protect);
+r.get("/list", wrap((req) => s.list(req.user, { kind: typeof req.query.kind === "string" ? req.query.kind : undefined, cursor: typeof req.query.cursor === "string" ? req.query.cursor : undefined })));
+r.get("/stats", wrap((req) => s.stats(req.user)));
+r.get("/random", wrap((req) => s.random(req.user)));
+export default r;

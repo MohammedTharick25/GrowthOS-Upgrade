@@ -1,0 +1,12 @@
+import express from "express";
+import protect from "../../utils/authMiddleware.js";
+import { validate } from "../../utils/validate.js";
+import { habitSchema } from "./habit.validation.js";
+import { getAll, add, edit, remove } from "./habit.controller.js";
+const r = express.Router();
+r.use(protect);
+r.get("/all", getAll);
+r.post("/add", validate(habitSchema), add);
+r.put("/update/:id", validate(habitSchema), edit);
+r.delete("/delete/:id", remove);
+export default r;
